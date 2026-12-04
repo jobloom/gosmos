@@ -51,6 +51,7 @@ needs, the codebase included. Something new goes into the part it belongs to.
   rehearsal's world, folder and settings, the pass archive and the plan, bookings, the pass
   line, telemetry, commands, files, deliveries, logs, numbers and pages, the investors' week
   as Ingrid scripts it, how the lessons test it, and the reference program for writers.
+- [`algorithm-practice.md`](algorithm-practice.md): the optional practice course after Go Foundations, four independent training exercises with no new season dates or operational measurements.
 - [`story/style.md`](story/style.md): the style guide (voice, lessons, quizzes, mix and
   rhythm, code style, starter code and solutions, tests, expected output, and what the app
   does that writers must know) and the naming rules.
