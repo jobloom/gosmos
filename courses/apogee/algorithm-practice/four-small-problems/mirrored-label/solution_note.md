@@ -1,0 +1,1 @@
+The two indices compare matching positions in a rune slice, so multibyte letters work correctly. Empty and single-rune inputs finish without finding an unequal pair, and no case or Unicode normalization changes the contract.
