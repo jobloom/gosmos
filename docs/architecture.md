@@ -59,7 +59,8 @@ Swift 6.4 (swift-tools-version 6.4) in the Swift 6 language mode with complete c
 checking; macOS 27 or later, the current release, with Liquid Glass (see `docs/design.md`
 for how it looks). It builds with
 SwiftPM and the Command Line Tools, no Xcode needed. `make app` assembles
-`build/Gosmos.app` (Info.plist, icon, the Go toolchain, ad-hoc signature); the package also
+`build/Gosmos.app` (Info.plist, icon, the Go toolchain, ad-hoc signature), and `make install`
+quits a running Gosmos, puts the new one in `~/Applications` and opens it; the package also
 opens in Xcode as is.
 
 **GosmosKit** imports neither SwiftUI nor AppKit. It holds the models and services and is
@@ -234,23 +235,14 @@ internet. macOS 27 runs only on Apple silicon, so one darwin/arm64 toolchain is 
 
   `BuiltInGoTests` runs a program, tests and Format through `GoRunner` with the built app's
   Go, PATH set to `/usr/bin:/bin` and HOME an empty folder, as on a Mac with no Go installed.
-- **Signing**: each program in the toolchain (`bin/go`, `bin/gofmt` and the tools in
-  `pkg/tool`) is signed with the app's identity before the app itself. `make app` signs ad
-  hoc, which only the Mac that built it trusts. To hand the app to other Macs:
-  1. `SIGN_IDENTITY="Developer ID Application: <name> (<team>)" make app` signs every
-     program and the app with that certificate from the keychain, the hardened runtime
-     (`--options runtime`) and a secure timestamp (`--timestamp`), as notarization wants.
-  2. `xcrun notarytool store-credentials gosmos` saves, once, the Apple ID, team and
-     app-specific password the notary service takes.
-  3. `make notarize` zips the app, sends it to the notary service and waits, staples the
-     ticket to the app, zips it again as `build/Gosmos.zip`, and checks it with `spctl`
-     (`NOTARY_PROFILE` names other saved credentials).
-
-  No entitlements are needed: the toolchain's programs are static, and the programs a lesson
-  builds are signed ad hoc by Go's linker and run as children, outside the app's hardened
-  runtime. `HARDENED=1 make app` signs ad hoc with the hardened runtime, to try the app under
-  it without a certificate. The race detector's `.syso` files in `src/runtime/race` are object
-  files, not programs, and are not signed.
+- **Signing**: `make app` signs each program in the toolchain (`bin/go`, `bin/gofmt` and the
+  tools in `pkg/tool`) ad hoc, then the app itself. Only the Mac that built it trusts an
+  ad-hoc signature, and that is the only Mac Gosmos runs on: it is built, installed and used
+  there, and never handed out. So there is no certificate, no notarization, and no timestamp
+  server to reach (`--timestamp=none`). No entitlements are needed: the toolchain's programs
+  are static, and the programs a lesson builds are signed ad hoc by Go's linker and run as
+  children. The race detector's `.syso` files in `src/runtime/race` are object files, not
+  programs, and are not signed.
 - **Which Go runs**: the built-in Go, unless Settings › Go chose another with Choose…, an
   option for advanced use; Use Built-in Go goes back. Nothing else is looked for: not PATH,
   the login shell or the usual install locations. A Go that doesn't run is reported, never
@@ -291,6 +283,10 @@ with nothing fetched:
 - golang/website's files for the Go reference are in `reference/website/`, at the Makefile's
   `WEBSITE_COMMIT`.
 
+The Makefile gives every go command it runs `GOTOOLCHAIN=local`, `GOFLAGS=-mod=vendor` and
+`GOPROXY=off`: a missing module or a go.mod that wants a newer Go fails the build instead of
+fetching anything.
+
 These were the latest on 2026-10-31:
 
 | Part | Version |
@@ -310,10 +306,7 @@ databases in `$TMPDIR`, from `db/schema.sql` with fixture lessons of every type,
 touches `courses/` or a real learner database; the documentation's time budgets read
 `reference/go.sqlite`, the full reference, which is only read.
 
-Every pull request, and every push to main, runs them on GitHub's machines with Go 1.27.3
-(`.github/workflows/check.yml`): `go vet ./...`, `go test ./...` and `make check` on Linux,
-and `swift test` for the app and for CodeEditor on macOS 27. A shared runner is slower and
-noisier than a Mac, so there the tests' time budgets are ten times as long. A pull request
-that changes `courses/` or the tools that build and run them also runs every code lesson
-(`verify.yml`) with `library verify --teaching --slow`, where only a run stopped at 10 s
-fails; `make verify` on a quiet Mac still holds lessons to 2 s (5 s in a guided project).
+They run on the Mac that builds the app, and nowhere else: there is no CI. Before a change
+goes in, run `make test` and `make check` (the library's checks and drift, then the Go
+reference's), and `make verify` when it touches `courses/` or the tools that build and run
+them: every code lesson, held to 2 s (5 s in a guided project) on a quiet Mac.

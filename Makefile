@@ -1,5 +1,12 @@
-# Gosmos: build and install the app, run every test, check the library.
-.PHONY: app install test check verify reference library notarize
+# Gosmos: build and install the app, run every test, check the library. All of it runs on this
+# Mac with nothing fetched: the Go modules are in vendor/, the app's Swift packages in
+# app/Packages/Vendor/, and the go command may neither download a module nor switch to another
+# Go, so anything missing fails instead.
+.PHONY: app install test check verify reference library
+
+export GOTOOLCHAIN := local
+export GOFLAGS := -mod=vendor
+export GOPROXY := off
 
 APP := build/Gosmos.app
 LIBRARY := courses/apogee.sqlite
@@ -12,35 +19,16 @@ library:
 	go run ./cmd/author build courses/apogee $(LIBRARY)
 
 # The app, with the Go toolchain lessons run with built in: the one `go env GOROOT` names, or
-# GO_ROOT=<folder>. app/scripts/bundle.sh trims and signs it.
+# GO_ROOT=<folder>. app/scripts/bundle.sh trims it and signs it ad hoc, for this Mac.
 app: library
 	swift build -c release --package-path app --product Gosmos
 	app/scripts/bundle.sh "$$(swift build -c release --package-path app --show-bin-path)/Gosmos" $(APP)
 
-# Sends a Developer ID build (SIGN_IDENTITY="Developer ID Application: …" make app) to Apple's
-# notary service, staples the ticket to the app, and zips it as build/Gosmos.zip to hand out.
-# NOTARY_PROFILE names the notarytool credentials kept in the keychain, which
-# `xcrun notarytool store-credentials <profile>` saves once (docs/architecture.md, "Signing").
-NOTARY_PROFILE ?= gosmos
-notarize:
-	@codesign -dv --verbose=2 $(APP) 2>&1 | grep -q '^Authority=Developer ID Application' || \
-		{ echo "notarize: $(APP) is not signed with a Developer ID; make app with SIGN_IDENTITY set" >&2; exit 1; }
-	@codesign -dv $(APP) 2>&1 | grep -q '^CodeDirectory.*flags=.*runtime' || \
-		{ echo "notarize: $(APP) is not signed with the hardened runtime" >&2; exit 1; }
-	codesign --verify --deep --strict $(APP)
-	rm -f build/Gosmos.zip
-	ditto -c -k --keepParent $(APP) build/Gosmos.zip
-	xcrun notarytool submit build/Gosmos.zip --keychain-profile $(NOTARY_PROFILE) --wait
-	xcrun stapler staple $(APP)
-	rm -f build/Gosmos.zip
-	ditto -c -k --keepParent $(APP) build/Gosmos.zip
-	spctl --assess --type execute -vv $(APP)
-
-# Checks this repository's library and installs the app. The app's settings are left alone.
+# Builds the app and checks this repository's library; then quits Gosmos if it is open, puts
+# the new app in ~/Applications in place of the old one and opens it (app/scripts/install.sh).
+# The app's settings and study data are left alone.
 install: app check
-	rm -rf ~/Applications/Gosmos.app
-	mkdir -p ~/Applications
-	ditto $(APP) ~/Applications/Gosmos.app
+	app/scripts/install.sh $(APP)
 
 # Every test: the Go tools, the app, and each of the app's own packages.
 test:
