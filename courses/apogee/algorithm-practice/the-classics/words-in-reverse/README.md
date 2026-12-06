@@ -6,7 +6,7 @@ position: 5
 difficulty: 3
 topics: slices, strings
 created: 2026-12-06T10:12:04Z
-modified: 2026-12-06T10:12:04Z
+modified: 2026-12-06T10:54:01Z
 ---
 Nkem put this problem right after Paz's on purpose: the same walk from both ends, on words instead of letters, swapping instead of comparing.
 

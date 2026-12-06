@@ -16,6 +16,7 @@ func TestTopWords(t *testing.T) {
 		{"the top two", "late data LATE pass late data chunk", 2, []string{"late", "data"}},
 		{"a tie goes alphabetical", "pass dish PASS dish orbit", 2, []string{"dish", "pass"}},
 		{"a tie at the cut", "b a c b a c d", 2, []string{"a", "b"}},
+		{"ties in a longer inbox", "why is our data late again the pass was late and the chunks are missing again our data is late", 3, []string{"late", "again", "data"}},
 		{"all different", "YST PEL SQT LAN CWR", 3, []string{"cwr", "lan", "pel"}},
 		{"fewer words than k", "Late data", 5, []string{"data", "late"}},
 		{"a k of zero", "late late data", 0, nil},

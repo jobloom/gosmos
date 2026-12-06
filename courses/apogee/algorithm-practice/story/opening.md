@@ -38,7 +38,7 @@ kind: text
 eyebrow: THE PRACTICE SET
 action: Why every check matters
 
-This week, the classics every practice set has, from FizzBuzz to palindromes. Next week, one problem from each of the team, out of their own work. Each problem is one function you write, and its checks call it.
+This week, the classics every practice set has, from FizzBuzz to the most common words. Next week, one problem from each of the team, out of their own work. Each problem is one function you write, and its checks call it.
 
 ## The classics
 

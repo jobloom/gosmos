@@ -80,8 +80,8 @@ The rules each problem states, and its checks hold:
 - **Words in reverse** (1.6): `strings.Fields` words, reversed, one space apart.
 - **Distinct words** (1.7): `strings.Fields` words, lowercased with `strings.ToLower`, each
   once, in the order of its first appearance; punctuation stays part of a word.
-- **The most common words** (1.9): lowercased words counted; most common first, ties in
-  alphabetical order; at most `k`, all of them when there are fewer.
+- **The most common words** (1.9): `strings.Fields` words, lowercased and counted; most common
+  first, ties in alphabetical order; at most `k`, all of them when there are fewer.
 - **Anagrams** (2.1): the same runes the same number of times once both are lowercased.
 - **Greatest common divisor** (2.2): of two numbers that are never negative; `gcd(n, 0)` is
   `n` and `gcd(0, 0)` is 0. Tomás's notebook works one example by hand: 1,071 and 462 give 21.
@@ -135,7 +135,11 @@ week: the practice set and a check.
   strings and string slices and `%v` otherwise. More than three cases go in a table, named from
   the story, run with `t.Run`.
 - A result a map could put in the wrong order (1.7, 1.9) is checked 20 times in each case,
-  because a map's order changes from run to run and one lucky run proves nothing.
+  because a map's order changes from run to run and one lucky run proves nothing. One run of a
+  small map comes out in the order it was filled more often than not (75% of runs for three
+  keys), so the cases have four or more words too.
+- A check of sorting has a case with more than 12 different values (1.9): Go sorts 12 or fewer by
+  insertion, which keeps equal values in their order, so a two-pass sort would pass by luck.
 - 1.3 and 2.7 check both results: the value with a nil error inside the range, and the zero
   value with an error outside it.
 - 2.9 counts reads: the test hands `nextPass` a function that counts every call, and a search

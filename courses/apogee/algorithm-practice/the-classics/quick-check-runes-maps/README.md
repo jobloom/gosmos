@@ -6,9 +6,9 @@ position: 7
 difficulty: 3
 topics: maps, runes, strings
 created: 2026-12-06T10:12:04Z
-modified: 2026-12-06T10:12:04Z
+modified: 2026-12-06T10:54:01Z
 ---
-Before the week's last problem, Nkem checks the last three problems with three questions. The first two are about this code:
+Before the week's last problem, Nkem asks three questions about the three before it. The first two are about this code:
 
 ```go
 word := "été"

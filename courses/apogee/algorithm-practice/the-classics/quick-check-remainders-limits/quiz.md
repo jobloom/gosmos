@@ -18,9 +18,9 @@
 
 ## A running program adds two `uint64` values whose true sum is larger than 18,446,744,073,709,551,615. What does Go do?
 
-- [x] It wraps around and keeps a small, wrong number, with no error
+- [x] It wraps around and keeps a smaller, wrong number, with no error
   > Go doesn't check unsigned arithmetic for overflow at run time: the result is the true sum minus 2 to the 64th, which is why the range check comes first.
 - [ ] It panics with an overflow error
-  > Go never panics when an integer sum overflows: the sum just wraps around, silently.
+  > Go never panics when an integer sum overflows: the sum wraps around, silently.
 - [ ] It stores the sum as a `float64` instead
   > A variable's type never changes; the sum is a `uint64`, wrong but still a `uint64`.

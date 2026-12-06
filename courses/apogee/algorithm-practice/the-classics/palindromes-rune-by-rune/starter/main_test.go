@@ -17,6 +17,7 @@ func TestIsPalindrome(t *testing.T) {
 		{"accents off the middle", "été", true},
 		{"another alphabet", "топот", true},
 		{"not a palindrome", "orbit", false},
+		{"only the ends match", "arena", false},
 		{"case counts", "Level", false},
 		{"a space counts", "level ", false},
 	}

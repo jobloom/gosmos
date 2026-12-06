@@ -103,7 +103,7 @@ brings Hollis's capitals. By Friday the seven classics pass, none of them by luc
 - **Scenario:** Nkem's three questions before lunch.
 - **Exercise:** Three questions; the first about a `switch` that tests 3 before 15.
 - **Check:** it prints `Fizz` for 15; 35 with 3, 5 and 7 is `BuzzBazz`; the sum wraps around to
-  a small number, with no panic and no error.
+  a smaller, wrong number, with no panic and no error.
 
 #### 1.5 Palindromes, Rune by Rune
 `palindromes-rune-by-rune` · code_tests · difficulty 3
@@ -111,8 +111,8 @@ brings Hollis's capitals. By Friday the seven classics pass, none of them by luc
 - **Scenario:** Paz's voice memo from Salar Quieto: palindromes, and not only English ones.
 - **Exercise:** `isPalindrome(s string) bool` returns `false`; you compare runes from both ends.
 - **Check:** `""`, `a`, `ñ`, `level`, `noon`, `reconocer`, `été` and `топот` are palindromes;
-  `orbit`, `Level` (case counts) and `level ` (a space counts) are not. Comparing bytes fails
-  `ñ`, `été` and `топот`.
+  `orbit`, `arena` (only the ends match), `Level` (case counts) and `level ` (a space counts) are
+  not. Comparing bytes fails `ñ`, `été` and `топот`.
 
 #### 1.6 Words in Reverse
 `words-in-reverse` · code_tests · difficulty 3
@@ -153,9 +153,11 @@ brings Hollis's capitals. By Friday the seven classics pass, none of them by luc
   asks.
 - **Exercise:** `topWords(s string, k int) []string` returns `nil`; you count the lowercased
   words and return the `k` most common, most common first, ties in alphabetical order.
-- **Check:** Yusra's inbox, `late data LATE pass late data chunk`, k 2 → `late data`; ties in
-  alphabetical order, at the cut too; fewer words than `k`; `k` of 0; an empty inbox. Each case
-  runs 20 times.
+- **Check:** Yusra's inbox, `late data LATE pass late data chunk`, k 3 → `late data chunk` and
+  k 2 → `late data`; ties in alphabetical order, at the cut too; ties in a longer inbox of 13
+  different words, k 3 → `late again data` (more than 12, so an unstable sort can't keep a
+  first pass's alphabetical order by luck); fewer words than `k`; `k` of 0; an empty inbox. Each
+  case runs 20 times.
 
 ---
 
@@ -274,6 +276,16 @@ Where the lessons as built differ from the plan, and why:
   1,400-point window, so every line of `main.go` and every doc comment was cut to fit (Fibonacci's
   error now reads `fibonacci: 94 is not in 0 to 93`). Both quiz readmes gained a sentence to reach
   60 words. 1.7's sample in `main` became `MISSING chunks AGAIN missing`.
+- **Chapter 1, in review.** 1.5 gained `arena`, where only the ends match: a check of the ends
+  alone, or one that returns at the first matching pair, passed every case before. 1.9 gained a
+  case with 13 different words: Go sorts 12 or fewer by insertion, which keeps ties in order, so
+  sorting alphabetically and then by count with `slices.SortFunc` passed 300 runs in 300 until
+  then. 1.3's task says to work up in a loop (plain recursion takes more than 10 s for F(50)),
+  and its readme and quiz say a wrapped sum is *smaller*, not small (F(94) wraps to
+  1,293,530,146,158,671,551). 1.8's `strings.Split` answer is now exactly what `Split` returns,
+  its right answers moved, and Paz's memo opens with her altitude. 1.6's note counts
+  `len(words)/2` swaps, true for an odd count too. 1.9's example sorts modes, since a station code
+  is always three letters.
 - **2.1** The accented pair `été`/`tée` is not an anagram; it became `ÉTÉ`/`téé`, which also
   checks that an accented capital is lowercased.
 - **2.2** The worked example, 1,071 and 462, is credited to Tomás's notebook rather than to
