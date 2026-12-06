@@ -310,10 +310,7 @@ databases in `$TMPDIR`, from `db/schema.sql` with fixture lessons of every type,
 touches `courses/` or a real learner database; the documentation's time budgets read
 `reference/go.sqlite`, the full reference, which is only read.
 
-Every pull request, and every push to main, runs them on GitHub's machines with Go 1.27.3
-(`.github/workflows/check.yml`): `go vet ./...`, `go test ./...` and `make check` on Linux,
-and `swift test` for the app and for CodeEditor on macOS 27. A shared runner is slower and
-noisier than a Mac, so there the tests' time budgets are ten times as long. A pull request
-that changes `courses/` or the tools that build and run them also runs every code lesson
-(`verify.yml`) with `library verify --teaching --slow`, where only a run stopped at 10 s
-fails; `make verify` on a quiet Mac still holds lessons to 2 s (5 s in a guided project).
+They run on the Mac that builds the app, and nowhere else: there is no CI. Before a change
+goes in, run `make test` and `make check` (the library's checks and drift, then the Go
+reference's), and `make verify` when it touches `courses/` or the tools that build and run
+them: every code lesson, held to 2 s (5 s in a guided project) on a quiet Mac.
