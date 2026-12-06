@@ -87,8 +87,8 @@ The rules each problem states, and its checks hold:
   `n` and `gcd(0, 0)` is 0. Tomás's notebook works one example by hand: 1,071 and 462 give 21.
 - **Run-length encoding** (2.3): each run of the same rune as its length and the rune
   (`CCCCWWS` → `4C2W1S`, `CWC` → `1C1W1C`); runs can be longer than 9.
-- **Brackets** (2.4): `(`, `[` and `{` each closed by its own partner, the newest first;
-  every other rune is ignored.
+- **Brackets** (2.4): `(`, `[` and `{` each closed by its own partner, the newest first, and no
+  closer without an opener; every other rune is ignored.
 - **The sieve** (2.6): prints `[2 3 5 … 97]`, then `25 primes below 100`.
 - **Roman numerals** (2.7): greedy, from the table M 1000, CM 900, D 500, CD 400, C 100,
   XC 90, L 50, XL 40, X 10, IX 9, V 5, IV 4, I 1. Only 1 to 3999 can be written; any other
@@ -144,7 +144,9 @@ week: the practice set and a check.
   value with an error outside it.
 - 2.9 counts reads: the test hands `nextPass` a function that counts every call, and a search
   may read no more than `n` has binary digits (10 for 1,000). The starter is a correct linear
-  scan, which fails only that count.
+  scan, which fails only that count. A read outside 0 to `n`-1, or more reads than there are
+  passes, stops the case at once with a message of its own, so a loop that never ends fails in
+  milliseconds instead of at the 10-second limit.
 - 1.1 and 2.6 are `code` lessons: the program's output, compared with `expected_output.txt`.
 - Every line of `main.go`, starter and solution, stays within 66 columns, a tab counting 4: the
   app's editor wraps longer lines in a 1,400-point window (chapter 1's calibration).

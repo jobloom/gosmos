@@ -6,7 +6,7 @@ position: 3
 difficulty: 5
 topics: runes, slices, switch
 created: 2026-12-06T10:31:50Z
-modified: 2026-12-06T10:31:50Z
+modified: 2026-12-06T11:01:29Z
 ---
 Mirela's problem is, of course, about what to refuse: text whose brackets don't close, the first thing any parser of hers turns away. "Your code accepts the text. Now show me the one it refuses."
 
@@ -21,4 +21,4 @@ fmt.Println(top, stack) // YST [PEL]
 
 ## Your task
 
-Complete `balanced` so it reports whether every `(`, `[` and `{` in `s` is closed by its own partner, the newest first. Every other rune is ignored.
+Complete `balanced` so it reports whether every `(`, `[` and `{` in `s` is closed by its own partner, the newest first, and no closer comes without an opener. Every other rune is ignored.

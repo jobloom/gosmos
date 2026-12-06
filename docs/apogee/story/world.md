@@ -100,9 +100,9 @@ Customers, all invented: **Furrowlight** (crop imaging), **Brinewatch** (ship tr
 ## People
 
 Seven recurring characters. A story beat uses one of them, rarely two. First names in lessons.
-Lessons already fix their pronouns, so keep them: Nkem, Ingrid, Paz, Yusra and Mirela are
-"she", Tomás, Joss and Hollis "he". Sunniva and Professor Marr have none in a lesson yet:
-write around one, or add it here first.
+Lessons already fix their pronouns, so keep them: Nkem, Ingrid, Paz, Yusra, Mirela and Sunniva
+are "she" (Go Foundations' quick checks on loops and pointers fixed Sunniva's), Tomás, Joss and
+Hollis "he". Professor Marr has none in a lesson yet: write around one, or add it here first.
 
 **Nkem Halloran**, staff backend engineer, your onboarding buddy and reviewer. Short, kind,
 exact. Asks one question at a time and likes smaller code.

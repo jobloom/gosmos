@@ -11,12 +11,12 @@ func TestEncode(t *testing.T) {
 		s    string
 		want string
 	}{
-		{"an hour of calm", strings.Repeat("C", 60), "60C"},
 		{"the wind picks up", "CCCCWWS", "4C2W1S"},
 		{"one minute", "C", "1C"},
 		{"runs, not totals", "CWC", "1C1W1C"},
 		{"a run past nine", "CCCCCCCCCCCCWW", "12C2W"},
 		{"a stow that lasts", "WSSSSSSSSSSW", "1W10S1W"},
+		{"an hour of calm", strings.Repeat("C", 60), "60C"},
 		{"letters that take two bytes", "ééa", "2é1a"},
 		{"no readings", "", ""},
 	}

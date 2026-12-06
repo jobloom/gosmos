@@ -6,11 +6,11 @@ position: 5
 difficulty: 5
 topics: loops, slices
 created: 2026-12-06T10:31:50Z
-modified: 2026-12-06T10:31:50Z
+modified: 2026-12-06T11:01:29Z
 ---
-Joss, who leads the flight software of Kessick Polytechnic's satellite, sends the problem his first programming course began with: every prime below 100, found without a single division.
+Joss, of Kessick Polytechnic's satellite team, sends the problem his first programming course there began with: every prime below 100, found without a single division.
 
-The sieve of Eratosthenes finds primes by crossing out. Start at 2, cross out every multiple of it, move on to the next number still standing, and repeat. Whatever is never crossed out is prime. A `[]bool` remembers what is crossed out, and a loop that steps by `n` reaches every multiple:
+The sieve of Eratosthenes finds primes by crossing out. Start at 2, cross out every larger multiple of it, move on to the next number still standing, and repeat. Whatever is never crossed out is prime. A `[]bool` remembers what is crossed out, and a loop that steps by `n` reaches every multiple:
 
 ```go
 for m := 0; m < 20; m += 5 {

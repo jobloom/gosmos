@@ -1,1 +1,1 @@
-Any number that divides both `a` and `b` also divides `a%b`, so each step keeps the same greatest common divisor while the numbers shrink. When `b` reaches 0 the answer is `a`, which is also why `gcd(12, 0)` is 12 and `gcd(0, 0)` is 0.
+A number divides both `a` and `b` exactly when it divides both `b` and `a%b`, so each step keeps the same greatest common divisor while `b` shrinks. When `b` reaches 0 the answer is `a`, which is also why `gcd(12, 0)` is 12 and `gcd(0, 0)` is 0.

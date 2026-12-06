@@ -6,11 +6,11 @@ position: 8
 difficulty: 6
 topics: functions, loops
 created: 2026-12-06T10:31:50Z
-modified: 2026-12-06T10:31:50Z
+modified: 2026-12-06T11:01:29Z
 ---
 Friday. Ingrid's problem is the question the Board answers all day: which pass comes next? "The archive is sorted by AOS, and every read is a trip to disk. A thousand passes, ten reads. Questions after LOS."
 
-Binary search keeps the range of positions where the answer must be, at first all of them, and reads the middle one. If that AOS is before the time, the answer is after it; if not, the answer is there or before it. Each read halves the range, and halving 1,000 runs out in 10 steps:
+Binary search keeps the range of positions where the answer must be, at first all of them, and reads the middle one. If that pass's AOS, the moment it starts, is before the time, the answer is after it; if not, the answer is there or before it. Each read halves the range, and halving 1,000 runs out in 10 steps:
 
 ```go
 steps, n := 0, 1000

@@ -6,7 +6,7 @@ position: 6
 difficulty: 5
 topics: errors, loops, strings, structs
 created: 2026-12-06T10:31:50Z
-modified: 2026-12-06T10:31:50Z
+modified: 2026-12-06T11:01:29Z
 ---
 Tomás has ordered a brass plaque for the lobby, "Apogee · founded MMXXIII", and wants any year written the same way. "Then the next plaque needs no notebook!"
 

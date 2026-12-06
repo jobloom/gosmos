@@ -6,7 +6,7 @@ position: 7
 difficulty: 5
 topics: maps, multiple-returns, slices
 created: 2026-12-06T10:31:50Z
-modified: 2026-12-06T10:31:50Z
+modified: 2026-12-06T11:01:29Z
 ---
 Thursday, and Yusra's problem comes from Furrowlight: "TL;DR: their monthly allowance has 600 MB left, and Hollis wants it used exactly, by two files. Which two?"
 
@@ -14,8 +14,8 @@ This is the classic two-sum problem. Trying every pair takes a loop inside a loo
 
 ```go
 where := map[string]int{"YST": 0, "PEL": 1}
-if i, ok := where["PEL"]; ok {
-	fmt.Println("PEL at", i) // PEL at 1
+if i, ok := where["YST"]; ok {
+	fmt.Println("YST at", i) // YST at 0
 }
 ```
 

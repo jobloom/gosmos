@@ -5,16 +5,6 @@ import (
 	"testing"
 )
 
-// archive returns a reader for times that counts how often it is called.
-func archive(times []int) (aos func(int) int, reads *int) {
-	reads = new(int)
-	aos = func(i int) int {
-		*reads++
-		return times[i]
-	}
-	return aos, reads
-}
-
 func TestNextPass(t *testing.T) {
 	// Ingrid's archive: 1,000 AOS times in seconds after midnight UTC,
 	// sorted, where passes 498 and 499 share one second.
@@ -45,13 +35,27 @@ func TestNextPass(t *testing.T) {
 		t.Run(c.name, func(t *testing.T) {
 			n := len(c.times)
 			limit := bits.Len(uint(n)) // 10 for 1,000 passes
-			aos, reads := archive(c.times)
+			// aos counts every read. A read outside the archive, or
+			// more reads than it has passes, stops the test at once.
+			reads := 0
+			aos := func(i int) int {
+				reads++
+				if i < 0 || i >= n {
+					t.Fatalf("nextPass(%d, aos, %d) read aos(%d), want 0 <= i < %d",
+						n, c.t, i, n)
+				}
+				if reads > n {
+					t.Fatalf("nextPass(%d, aos, %d) read %d passes and was still reading, want at most %d",
+						n, c.t, reads, limit)
+				}
+				return c.times[i]
+			}
 			if got := nextPass(n, aos, c.t); got != c.want {
 				t.Errorf("nextPass(%d, aos, %d) = %d, want %d", n, c.t, got, c.want)
 			}
-			if *reads > limit {
+			if reads > limit {
 				t.Errorf("nextPass(%d, aos, %d) read %d passes, want at most %d",
-					n, c.t, *reads, limit)
+					n, c.t, reads, limit)
 			}
 		})
 	}

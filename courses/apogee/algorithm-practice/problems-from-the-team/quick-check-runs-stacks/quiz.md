@@ -1,4 +1,4 @@
-## What does run-length encoding make of `CWWC`?
+## What does `encode` return for `CWWC`?
 
 - [ ] `2C2W`
   > That counts each letter in total. A run ends when the letter changes, so the two `C`s are separate runs.
@@ -7,12 +7,12 @@
 - [ ] `C2WC`
   > Every run gets its length written, even a run of one.
 
-## By this lesson's rules, what does `encode` return for twelve `C`s in a row?
+## What does `encode` return for twelve `C`s in a row?
 
 - [ ] `C12`
   > The length comes first, then the letter.
 - [ ] `9C3C`
-  > That splits a long run so every length fits in one digit; here a run is written whole, so its length can have two digits.
+  > That splits a long run so every length fits in one digit; `encode` writes a run whole, so its length can have two digits.
 - [x] `12C`
   > One run of twelve: `strconv.Itoa(12)` writes its length, then the letter follows.
 

@@ -16,7 +16,7 @@ func TestRoman(t *testing.T) {
 		{"ten and four", 14, "XIV"},
 		{"forty-nine", 49, "XLIX"},
 		{"ninety-nine", 99, "XCIX"},
-		{"every pair of hundreds", 444, "CDXLIV"},
+		{"three pairs", 444, "CDXLIV"},
 		{"the longest", 3888, "MMMDCCCLXXXVIII"},
 		{"the largest", 3999, "MMMCMXCIX"},
 	}

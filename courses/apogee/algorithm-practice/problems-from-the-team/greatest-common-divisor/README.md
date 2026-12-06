@@ -6,11 +6,11 @@ position: 1
 difficulty: 4
 topics: functions, loops
 created: 2026-12-06T10:31:50Z
-modified: 2026-12-06T10:31:50Z
+modified: 2026-12-06T11:01:29Z
 ---
 Tomás brings a problem from the oldest page of his notebook: the greatest common divisor, the largest number that divides two others. "Euclid wrote it down more than two thousand years ago, and it still needs nothing but remainders!"
 
-Euclid's algorithm rests on one rule: the greatest common divisor of `a` and `b` is the same as that of `b` and `a%b`. Each step makes the numbers smaller, and when the second one reaches 0, the first is the answer. A loop that runs while its condition holds looks like this:
+Euclid's algorithm rests on one rule: the greatest common divisor of `a` and `b` is the same as that of `b` and `a%b`. Each step makes the second number smaller, and when it reaches 0, the first is the answer. A loop that runs while its condition holds looks like this:
 
 ```go
 n := 100

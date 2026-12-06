@@ -42,11 +42,11 @@ Hollis Vey, who runs operations at Furrowlight and writes every email in capital
 
 # Joss
 
-Joss Imbert of Kessick Polytechnic, who leads the flight software of its satellite team.
+Joss Imbert of Kessick Polytechnic's satellite team, which Professor Marr leads.
 
 # Kessick Polytechnic
 
-The university whose students build and fly their own small satellites. Professor Marr leads the team, and Joss writes its flight software.
+The university whose students build and fly their own small satellites. Professor Marr leads the team, and Joss is on it.
 
 # LOS
 
@@ -88,7 +88,7 @@ Apogee's ground station on a salt flat 3,840 m up, with the lowest horizon and t
 
 # sieve of Eratosthenes
 
-A way to find primes without dividing: cross out every multiple of 2, then of 3, then of each next number still standing; what is never crossed out is prime.
+A way to find primes without dividing: cross out every larger multiple of 2, then of 3, then of each next number still standing; what is never crossed out is prime.
 
 # stack
 

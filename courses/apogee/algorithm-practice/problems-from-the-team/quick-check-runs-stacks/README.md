@@ -6,9 +6,9 @@ position: 4
 difficulty: 4
 topics: runes, slices, strings
 created: 2026-12-06T10:31:50Z
-modified: 2026-12-06T10:31:50Z
+modified: 2026-12-06T11:01:29Z
 ---
-Before lunch on Tuesday, Nkem checks Sunniva's and Mirela's problems with three questions. The first two are about runs; the last is about this stack, walked over `(()`:
+Before lunch on Tuesday, Nkem checks Sunniva's and Mirela's problems with three questions. The first two are about your `encode`; the last is about this stack, walked over `(()`:
 
 ```go
 stack := []rune{}

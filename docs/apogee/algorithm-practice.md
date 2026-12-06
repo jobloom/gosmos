@@ -209,8 +209,8 @@ September; on Friday, Ingrid's binary search closes it.
 - **Exercise:** `balanced(s string) bool` returns `true`; you check `()`, `[]` and `{}` with a
   stack, ignoring every other rune.
 - **Check:** no brackets, one pair, nested, side by side and an empty string are balanced; left
-  open, closed twice, closed before opening, crossed pairs `([)]` and the wrong partner `(]` are
-  not.
+  open, closed twice, closed before opening, crossed pairs `([)]`, the wrong partner `(]` and one
+  left open inside `{[()]` are not.
 
 #### 2.5 Quick Check: Runs and Stacks
 `quick-check-runs-stacks` · quiz · difficulty 4
@@ -286,6 +286,17 @@ Where the lessons as built differ from the plan, and why:
   its right answers moved, and Paz's memo opens with her altitude. 1.6's note counts
   `len(words)/2` swaps, true for an odd count too. 1.9's example sorts modes, since a station code
   is always three letters.
+- **Chapter 2, in review.** 2.9's test stops a case at once on a read outside the archive or on
+  more reads than there are passes, each with its own message: `lo = mid` loops forever, and it
+  used to fail only at the 10-second limit with a goroutine dump. 2.4's task says no closer may
+  come without an opener, which two cases test. 2.5's first two questions ask what `encode`
+  returns, since run-length encoding in general has a variant that drops the 1s. 2.2's readme
+  says only the second number shrinks every step, and its note gives both directions of the
+  rule. 2.3's example builds `Wind 64.`, not one test's answer, and its cases put the 60-letter
+  run after the short ones, so the first failure fits on a line. 2.6 says *larger* multiples,
+  and Joss is on Kessick's satellite team without a role from a later season. 2.8's example
+  finds the key stored at 0, the case comma-ok exists for. 2.9 says what AOS is at its first use
+  outside Ingrid's words.
 - **2.1** The accented pair `été`/`tée` is not an anagram; it became `ÉTÉ`/`téé`, which also
   checks that an accented capital is lowercased.
 - **2.2** The worked example, 1,071 and 462, is credited to Tomás's notebook rather than to
