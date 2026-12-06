@@ -268,4 +268,20 @@ September; on Friday, Ingrid's binary search closes it.
 
 ## Changes in writing and review
 
-Where the lessons as built differ from the entries above: none yet.
+Where the lessons as built differ from the plan, and why:
+
+- **Chapter 1, in calibration.** The app's editor wraps lines past about 66 columns in a
+  1,400-point window, so every line of `main.go` and every doc comment was cut to fit (Fibonacci's
+  error now reads `fibonacci: 94 is not in 0 to 93`). Both quiz readmes gained a sentence to reach
+  60 words. 1.7's sample in `main` became `MISSING chunks AGAIN missing`.
+- **2.1** The accented pair `été`/`tée` is not an anagram; it became `ÉTÉ`/`téé`, which also
+  checks that an accented capital is lowercased.
+- **2.2** The worked example, 1,071 and 462, is credited to Tomás's notebook rather than to
+  Euclid; Tomás says only that Euclid wrote the method down more than two thousand years ago.
+- **2.5** The quick check became Quick Check: Runs and Stacks (`quick-check-runs-stacks`): a quiz
+  checks the lesson or two before it, so its question on anagram counting gave way to one on how a
+  run longer than 9 is written.
+- **2.8** A pair side by side joined the cases, beside the pairs apart and at the two ends.
+- **2.9** The two passes that share an AOS are 498 and 499, where a search that returns the
+  first equal AOS it reads finds the second (at 500 and 501 such a search found the right one by
+  luck); the task says two passes can share an AOS.
