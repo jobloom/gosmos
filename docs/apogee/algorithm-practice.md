@@ -1,7 +1,8 @@
 # Algorithm Practice: syllabus
 
-**Authoring status:** being written. Chapter 1 is the calibration chapter: it is written,
-built and read in the app before chapter 2 is written.
+**Authoring status:** being written. Chapter 1, the calibration chapter, was written, built
+and read in the app on 6 December 2026 before chapter 2 was written; its lessons and what it
+settled are in `algorithm-practice-calibration.md`.
 
 The practice course of the Apogee series, story time 20 to 31 August 2029, after the capstone.
 The world, the characters, the code and the writing rules are in `story.md`, whose part

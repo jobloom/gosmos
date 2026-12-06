@@ -1,0 +1,1 @@
+The range check comes first, so only an `n` from 0 to 93 reaches the loop, and no answer the caller gets has wrapped. Each step moves the pair `a, b` one place along the sequence with a single assignment, so after `n` steps `a` is F(n).

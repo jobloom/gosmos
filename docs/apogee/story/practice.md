@@ -141,3 +141,5 @@ week: the practice set and a check.
   may read no more than `n` has binary digits (10 for 1,000). The starter is a correct linear
   scan, which fails only that count.
 - 1.1 and 2.6 are `code` lessons: the program's output, compared with `expected_output.txt`.
+- Every line of `main.go`, starter and solution, stays within 66 columns, a tab counting 4: the
+  app's editor wraps longer lines in a 1,400-point window (chapter 1's calibration).

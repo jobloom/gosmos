@@ -1,0 +1,1 @@
+Every rule gets its turn and adds its word when its divisor divides `n`, so the words come out in the list's order and `FizzBuzz` needs no case of its own. Only an empty result means no rule matched, and then the number is returned as text.

@@ -1,0 +1,1 @@
+A `switch` runs only its first true case, so the multiple-of-15 case comes first; after the multiple-of-3 case it would never be reached, and 15 would print `Fizz`. The `default` prints the number when no rule matched.
