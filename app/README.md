@@ -18,10 +18,11 @@ make install
 ```
 
 That builds `build/Gosmos.app` (release build, Info.plist, icon, the Go toolchain, ad-hoc
-signature) and copies it to `~/Applications`. Open it from Spotlight or Launchpad. `make app`
-only builds. The Go built in is the one `go env GOROOT` names, without what lessons never use
-(`../docs/architecture.md` lists it); `make app GO_ROOT=<folder>` builds in another darwin/arm64
-Go. Gosmos then needs nothing installed, and Settings > Go can choose another Go on this Mac.
+signature), checks the library, quits Gosmos if it is open, puts the new app in
+`~/Applications` and opens it. `make app` only builds. The Go built in is the one
+`go env GOROOT` names, without what lessons never use (`../docs/architecture.md` lists it);
+`make app GO_ROOT=<folder>` builds in another darwin/arm64 Go. Gosmos then needs nothing
+installed, and Settings > Go can choose another Go on this Mac.
 
 The sidebar shows the courses built into the app (the libraries in `../courses/`), then the
 libraries you added with File > Open Library… (⌘O) or in Settings > General. Before any of it is
@@ -126,6 +127,7 @@ opens and can be read and edited, but the console says Gosmos runs Go lessons.
 | `Packages/` | The local package of the code editor |
 | `Resources/` | `Info.plist` and `AppIcon.icns` |
 | `scripts/bundle.sh` | Assembles and signs the .app, with `../db/learner.sql`, the libraries in `../courses/`, the Go documentation in `../reference/` and the Go toolchain (`make app` runs it) |
+| `scripts/install.sh` | Quits Gosmos if it is open, puts the built app in `~/Applications` in place of the old one and opens it (`make install` runs it) |
 | `scripts/make-icon.sh` | Redraws `Resources/AppIcon.icns` from `scripts/make-icon.swift` |
 
 ## Scripted runs

@@ -70,7 +70,10 @@ never runs git and syncs nothing.
 
 ## A new laptop
 
-`gh repo clone ismatsamadov/gosmos`, then `make install` in it, and open Gosmos.
+`gh repo clone jobloom/gosmos`, then `make install` in it: it builds Gosmos on the Mac, checks
+its library, puts it in `~/Applications` and opens it. After a pull, `make install` again; it
+quits Gosmos first. Gosmos is built from source on the Mac that uses it: there is no download,
+no release and no CI.
 
 ## Parts
 
@@ -93,7 +96,7 @@ never runs git and syncs nothing.
 | `docs/apogee/` | The Apogee courses: their world, their Go syllabus, a sample chapter |
 | `docs/authoring.md` | How lessons, chapters and courses are added and fixed: the tools, the steps, the checks, the world's numbers, seeing it in the app (`app/scripts/snapshot.sh`) |
 | `docs/images/` | The pictures above, drawn by the app itself with `app/scripts/snapshot.sh` (dark appearance, a 1600×1000 window, the sidebar cropped off) |
-| `Makefile` | `make install` builds and installs the app; `make library` builds the courses; `make test`, `make check`, `make verify` |
+| `Makefile` | `make app` builds the app, `make install` builds, installs and opens it; `make library` builds the courses; `make test`, `make check`, `make verify` |
 
 ## Requirements
 
@@ -101,7 +104,9 @@ never runs git and syncs nothing.
   works offline; you install nothing, and it never needs the internet.
 - To build it: the Xcode Command Line Tools (`xcode-select --install`) and Go 1.27 or later.
   `make app` builds the Go it runs with into the app; `GO_ROOT=<folder>` picks another Go.
-  Every dependency is in the repository, so once it is cloned, nothing is fetched.
+  Every dependency is in the repository, so once it is cloned, nothing is fetched: building,
+  `make test` and `make check` work with the network off. The app is signed ad hoc, for the
+  Mac that built it.
 
 ## License
 

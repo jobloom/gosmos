@@ -59,7 +59,8 @@ Swift 6.4 (swift-tools-version 6.4) in the Swift 6 language mode with complete c
 checking; macOS 27 or later, the current release, with Liquid Glass (see `docs/design.md`
 for how it looks). It builds with
 SwiftPM and the Command Line Tools, no Xcode needed. `make app` assembles
-`build/Gosmos.app` (Info.plist, icon, the Go toolchain, ad-hoc signature); the package also
+`build/Gosmos.app` (Info.plist, icon, the Go toolchain, ad-hoc signature), and `make install`
+quits a running Gosmos, puts the new one in `~/Applications` and opens it; the package also
 opens in Xcode as is.
 
 **GosmosKit** imports neither SwiftUI nor AppKit. It holds the models and services and is
@@ -281,6 +282,10 @@ with nothing fetched:
   move one.
 - golang/website's files for the Go reference are in `reference/website/`, at the Makefile's
   `WEBSITE_COMMIT`.
+
+The Makefile gives every go command it runs `GOTOOLCHAIN=local`, `GOFLAGS=-mod=vendor` and
+`GOPROXY=off`: a missing module or a go.mod that wants a newer Go fails the build instead of
+fetching anything.
 
 These were the latest on 2026-10-31:
 
