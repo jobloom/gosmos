@@ -1,8 +1,13 @@
 # Algorithm Practice: syllabus
 
-**Authoring status:** being written. Chapter 1, the calibration chapter, was written, built
-and read in the app on 6 December 2026 before chapter 2 was written; its lessons and what it
-settled are in `algorithm-practice-calibration.md`.
+**Authoring status:** both chapters are implemented as 18 lessons. Chapter 1, the calibration
+chapter, was written, built and read in the app on 6 December 2026 before chapter 2 was written;
+its lessons and what it settled are in `algorithm-practice-calibration.md`. Each chapter was then
+checked lesson by lesson against `docs/authoring.md`'s review checklist by someone who didn't
+write it, and every lesson, the opening, both briefings and debriefs and the field guide were
+read in the app. The lessons in `courses/apogee/algorithm-practice/` are the source of truth;
+the larger differences from this plan are listed under "Changes in writing and review" at the
+end.
 
 The practice course of the Apogee series, story time 20 to 31 August 2029, after the capstone.
 The world, the characters, the code and the writing rules are in `story.md`, whose part
