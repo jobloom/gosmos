@@ -1,5 +1,12 @@
-# Gosmos: build and install the app, run every test, check the library.
+# Gosmos: build and install the app, run every test, check the library. All of it runs on this
+# Mac with nothing fetched: the Go modules are in vendor/, the app's Swift packages in
+# app/Packages/Vendor/, and the go command may neither download a module nor switch to another
+# Go, so anything missing fails instead.
 .PHONY: app install test check verify reference library
+
+export GOTOOLCHAIN := local
+export GOFLAGS := -mod=vendor
+export GOPROXY := off
 
 APP := build/Gosmos.app
 LIBRARY := courses/apogee.sqlite
@@ -17,11 +24,11 @@ app: library
 	swift build -c release --package-path app --product Gosmos
 	app/scripts/bundle.sh "$$(swift build -c release --package-path app --show-bin-path)/Gosmos" $(APP)
 
-# Checks this repository's library and installs the app. The app's settings are left alone.
+# Builds the app and checks this repository's library; then quits Gosmos if it is open, puts
+# the new app in ~/Applications in place of the old one and opens it (app/scripts/install.sh).
+# The app's settings and study data are left alone.
 install: app check
-	rm -rf ~/Applications/Gosmos.app
-	mkdir -p ~/Applications
-	ditto $(APP) ~/Applications/Gosmos.app
+	app/scripts/install.sh $(APP)
 
 # Every test: the Go tools, the app, and each of the app's own packages.
 test:
