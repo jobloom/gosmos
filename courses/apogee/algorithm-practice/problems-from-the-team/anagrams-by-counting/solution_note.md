@@ -1,0 +1,1 @@
+Counting up for `a` and down for `b` leaves zero for every rune the two words hold equally often, so any count left over means they differ. A set of runes would miss that: `aab` and `abb` hold the same runes, but not as often.

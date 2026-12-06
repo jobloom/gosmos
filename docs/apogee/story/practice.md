@@ -84,7 +84,7 @@ The rules each problem states, and its checks hold:
   alphabetical order; at most `k`, all of them when there are fewer.
 - **Anagrams** (2.1): the same runes the same number of times once both are lowercased.
 - **Greatest common divisor** (2.2): of two numbers that are never negative; `gcd(n, 0)` is
-  `n` and `gcd(0, 0)` is 0. Tomás's notebook has Euclid's own example: 1,071 and 462 give 21.
+  `n` and `gcd(0, 0)` is 0. Tomás's notebook works one example by hand: 1,071 and 462 give 21.
 - **Run-length encoding** (2.3): each run of the same rune as its length and the rune
   (`CCCCWWS` → `4C2W1S`, `CWC` → `1C1W1C`); runs can be longer than 9.
 - **Brackets** (2.4): `(`, `[` and `{` each closed by its own partner, the newest first;
@@ -115,7 +115,8 @@ The rules each problem states, and its checks hold:
 - **Yusra's allowance**: Furrowlight's monthly delivery allowance has 600 MB left, and Hollis
   wants it used exactly, by two files. Sizes are whole megabytes.
 - **Ingrid's archive** in 2.9: 1,000 passes from passplan's pass archive, sorted by AOS, given
-  as seconds after midnight UTC; the 501st and 502nd share their AOS (two dishes, one second).
+  as seconds after midnight UTC; passes 498 and 499, counting from 0, share their AOS (two dishes,
+  one second), where a search that stops at the first equal AOS it reads finds the second.
   Every read is a trip to disk. Ingrid: "A thousand passes, ten reads. Questions after LOS."
 
 #### The opening

@@ -179,7 +179,7 @@ September; on Friday, Ingrid's binary search closes it.
 - **Scenario:** Paz's game for the long nights at Salar Quieto: anagrams, Spanish ones too.
 - **Exercise:** `isAnagram(a, b string) bool` returns `false`; you count the runes of both,
   lowercased, and compare.
-- **Check:** `listen`/`silent`, `Listen`/`Silent`, `amor`/`Roma`, `été`/`tée`, a word with
+- **Check:** `amor`/`Roma`, `listen`/`silent`, `Listen`/`Silent`, `ÉTÉ`/`téé`, a word with
   itself and two empty strings are anagrams; `orbit`/`orbi`, `orbit`/`orbis`, `ete`/`été` and
   `aab`/`abb` are not (a set of runes, rather than counts, accepts `aab`/`abb`).
 
@@ -188,8 +188,8 @@ September; on Friday, Ingrid's binary search closes it.
 - **Objective:** Repeat a step until a remainder is zero: Euclid's algorithm.
 - **Scenario:** Tomás's problem from the oldest page of his notebook.
 - **Exercise:** `gcd(a, b int) int` returns 1; you replace `a, b` with `b, a%b` until `b` is 0.
-- **Check:** 1071 and 462 → 21, either order; 30 and 45 → 15; 17 and 5 → 1; 12 and 36 → 12;
-  7 and 7 → 7; 12 and 0, 0 and 12 → 12; 0 and 0 → 0.
+- **Check:** the notebook's 1071 and 462 → 21, either order; 30 and 45 → 15; 17 and 5 → 1;
+  12 and 36 → 12; 7 and 7 → 7; 12 and 0, 0 and 12 → 12; 0 and 0 → 0.
 
 #### 2.3 Run-Length Encoding
 `run-length-encoding` · code_tests · difficulty 4
@@ -210,12 +210,14 @@ September; on Friday, Ingrid's binary search closes it.
   open, closed twice, closed before opening, crossed pairs `([)]` and the wrong partner `(]` are
   not.
 
-#### 2.5 Quick Check: Counts and Stacks
-`quick-check-counts-stacks` · quiz · difficulty 4
-- **Objective:** Check counting against a set, runs against totals, and what a stack holds.
-- **Scenario:** Nkem's three questions on the week's first problems.
+#### 2.5 Quick Check: Runs and Stacks
+`quick-check-runs-stacks` · quiz · difficulty 4
+- **Objective:** Check runs against totals, how a long run's length is written, and what a stack
+  holds.
+- **Scenario:** Nkem's three questions on Sunniva's and Mirela's problems, before lunch on
+  Tuesday.
 - **Exercise:** Three questions; the last about a stack walked over `(()`.
-- **Check:** counts tell `aab` from `abb`; `CWWC` → `1C2W1C`; one `(` is left, so `(()` is not
+- **Check:** `CWWC` → `1C2W1C`; twelve `C`s → `12C`; one `(` is left, so `(()` is not
   balanced.
 
 #### 2.6 A Sieve for Primes
@@ -247,8 +249,8 @@ September; on Friday, Ingrid's binary search closes it.
   by two files.
 - **Exercise:** `twoSum(sizes []int, target int) (int, int, bool)` returns `0, 0, false`; you
   look up each size's complement among the earlier ones.
-- **Check:** pairs in the middle, at the ends and of equal sizes; a 300 MB file never pairs with
-  itself; no pair, one file and no files give `0, 0, false`.
+- **Check:** pairs apart, at the two ends, side by side and of equal sizes; a 300 MB file never
+  pairs with itself; no pair, one file and no files give `0, 0, false`.
 
 #### 2.9 Binary Search in Ten Reads
 `binary-search-ten-reads` · code_tests · difficulty 6
@@ -258,8 +260,9 @@ September; on Friday, Ingrid's binary search closes it.
 - **Exercise:** `nextPass(n int, aos func(int) int, t int) int` scans from the start; you replace
   the scan with a binary search for the first pass at or after `t`.
 - **Check:** 1,000 passes: before the first, at the first, between two, at one, at the first of
-  two with the same AOS, at the last and after the last (→ 1000), each in at most 10 reads; one
-  pass in at most 1 read; no passes in none. The starter's scan reads up to 1,000 times.
+  two with the same AOS (passes 498 and 499, where a search that stops at an equal AOS finds the
+  second), at the last and after the last (→ 1000), each in at most 10 reads; one pass in at
+  most 1 read; no passes in none. The starter's scan reads up to 1,000 times.
 
 ---
 

@@ -1,0 +1,1 @@
+Each read rules out either the middle and everything before it, or everything after it, so the range of possible answers halves and 1,000 passes take at most 10 reads. Moving `hi` onto the middle rather than past it keeps the first of two passes that share an AOS.

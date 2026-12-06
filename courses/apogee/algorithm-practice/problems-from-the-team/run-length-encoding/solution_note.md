@@ -1,0 +1,1 @@
+The inner loop measures one run, from `i` up to `j`, so each run is written once, as its length and its rune, and the next run starts where this one stopped. Working on a `[]rune` keeps `é` whole, and `strconv.Itoa` writes a run of 60 as `60`, not as one digit.

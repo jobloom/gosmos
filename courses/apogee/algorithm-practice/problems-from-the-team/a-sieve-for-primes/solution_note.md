@@ -1,0 +1,1 @@
+Every number that isn't prime is a multiple of a smaller prime, so it is crossed out before the loop that collects primes reaches it. Starting each crossing-out at `n*n`, for every `n` whose square is below the limit, is enough: the smaller multiples of `n` were crossed out by smaller primes already.
