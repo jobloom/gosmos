@@ -25,11 +25,15 @@ the first lesson and a quiz in light too. What chapter 1 settled for chapter 2:
   hides) and `%v` otherwise; two results read `fibonacci(94) = 1293530146158671551, <nil>;
   want 0 and an error`.
 - **One lucky run proves nothing.** A result a map could put in the wrong order is checked 20
-  times per case, with at least one case of four or more distinct words. A solution that
-  collects the map's keys failed 200 runs in 200 (1.7), and one that sorts by count with no
-  tie-break failed 200 in 200 (1.9). Correct alternatives pass: `slices.Contains` instead of a
-  map, `sort.Slice` instead of `slices.SortFunc`, `slices.Reverse`, a reversed copy compared
-  whole, and PR #94's Fibonacci loop.
+  times per case, with at least one case of four or more distinct words: one run of a small map
+  comes out in the order it was filled 88% of the time for two keys, 75% for three, 62% for four
+  and 50% for five. A solution that collects the map's keys failed 500 runs in 500 (1.7), and one
+  that sorts by count with no tie-break failed 300 in 300 (1.9). Correct alternatives pass:
+  `slices.Contains` instead of a map, `sort.Slice` instead of `slices.SortFunc`,
+  `slices.Reverse`, a reversed copy compared whole, and PR #94's Fibonacci loop.
+- **Sorting needs more than 12 values.** Go sorts 12 or fewer by insertion, which keeps equal
+  values in their order, so sorting alphabetically and then by count with an unstable sort
+  passed 1.9 300 runs in 300 until review added an inbox of 13 different words.
 - **A range is a contract with an error.** Fibonacci returns 0 and an error outside 0 to 93; the
   test checks both results, so a missing check (F(94) wraps to 1,293,530,146,158,671,551), a
   check at 92, a missing negative check and a check that returns the wrapped value with its
@@ -38,7 +42,8 @@ the first lesson and a quiz in light too. What chapter 1 settled for chapter 2:
   a partial result or holds one `TODO`; none panics, and each failure names the call, what came
   back and what was wanted. Mutants for each lesson (the first rule only, bytes instead of
   runes, `strings.ToLower` on a palindrome, characters reversed instead of words, swaps past the
-  middle) fail with the case that shows why.
+  middle) fail with the case that shows why. Review found one that didn't: a palindrome check of
+  the two ends alone, which `arena` now refuses.
 - **Readmes.** A beat of one or two sentences with one person, the idea, an example about
   something else, and a `## Your task` of one or two sentences. Quiz readmes need a sentence on
   the later questions to reach 60 words. Problem names a newcomer may not know (FizzBuzz,
@@ -51,9 +56,9 @@ the first lesson and a quiz in light too. What chapter 1 settled for chapter 2:
 |---|---|---|---|
 | 1.1 `fizz-buzz-fizzbuzz` | code | prints 1 to 15, no words | 111 words |
 | 1.2 `fizzbuzz-from-a-list` | code_tests | `label(9, [{3 Fizz} {5 Buzz}]) = "9", want "Fizz"` | 115 words |
-| 1.3 `fibonacci-up-to-93` | code_tests | `fibonacci(1) = 0, <nil>; want 1, nil` and `fibonacci(94) = 0, <nil>; want 0 and an error` | 126 words |
+| 1.3 `fibonacci-up-to-93` | code_tests | `fibonacci(1) = 0, <nil>; want 1, nil` and `fibonacci(94) = 0, <nil>; want 0 and an error` | 133 words |
 | 1.4 `quick-check-remainders-limits` | quiz | | 75 words |
-| 1.5 `palindromes-rune-by-rune` | code_tests | `isPalindrome("") = false, want true` | 109 words |
+| 1.5 `palindromes-rune-by-rune` | code_tests | `isPalindrome("") = false, want true` | 113 words |
 | 1.6 `words-in-reverse` | code_tests | `reverseWords("Wind 64 gusts 81") = "Wind 64 gusts 81", want "81 gusts 64 Wind"` | 107 words |
 | 1.7 `distinct-words-in-order` | code_tests | `distinctWords("MISSING CHUNKS missing chunks AGAIN") = ["MISSING" "CHUNKS" "missing" "chunks" "AGAIN"], want ["missing" "chunks" "again"]` | 116 words |
 | 1.8 `quick-check-runes-maps` | quiz | | 70 words |
@@ -111,7 +116,7 @@ Complete `label` so it joins the words of every rule in `rules` that divides `n`
 
 Tomás made sure his favorite from the battered notebook is in the set: Fibonacci numbers, 0 and 1 and then each the sum of the two before it. "They grow like gossip in the Fishbowl!"
 
-A `uint64` holds whole numbers up to 18,446,744,073,709,551,615. Go doesn't stop a sum that passes it: the result wraps around to a small, wrong number, with no error. F(93) is the last Fibonacci number that fits, so check `n` before adding anything:
+A `uint64` holds whole numbers up to 18,446,744,073,709,551,615, and F(93) is the last Fibonacci number that fits. Check `n` before adding anything: Go doesn't stop a sum that passes the limit, and the result wraps around to a smaller, wrong number, with no error.
 
 ```go
 var b uint8 = 250
@@ -121,7 +126,7 @@ fmt.Println(b) // 4: past 255, it wraps
 
 #### Your task
 
-Complete `fibonacci` so it returns F(n), counting F(0) = 0 and F(1) = 1, for `n` from 0 to 93. For any other `n`, return 0 and an error.
+Complete `fibonacci` so it returns F(n) for `n` from 0 to 93, working up from F(0) = 0 and F(1) = 1 in a loop. For any other `n`, return 0 and an error.
 
 ### 1.4 Quick Check: Remainders and Limits
 
@@ -148,7 +153,7 @@ Pick one answer for each question, then press **Submit**. A wrong pick shows you
 
 `palindromes-rune-by-rune` · code_tests
 
-A voice memo from Paz at Salar Quieto: "A palindrome reads the same both ways, like *reconocer*. Make the check work for my words too, accents and all!"
+A voice memo from Paz at Salar Quieto: "Hola from 3,840 meters! A palindrome reads the same both ways, like *reconocer*. Make the check work for my words too, accents and all!"
 
 A Go string is bytes, and a letter such as `é` or `ñ` takes two of them, so indexing a string goes byte by byte. Convert it to a `[]rune` first, where each of these letters is a single rune.
 
@@ -203,7 +208,7 @@ Complete `distinctWords` so it returns each word of `s` once, lowercased with `s
 
 `quick-check-runes-maps` · quiz
 
-Before the week's last problem, Nkem checks the last three problems with three questions. The first two are about this code:
+Before the week's last problem, Nkem asks three questions about the three before it. The first two are about this code:
 
 ```go
 word := "été"
@@ -229,11 +234,11 @@ Friday. Yusra's last classic comes from her inbox: "TL;DR: which words do custom
 Count the words in a `map[string]int`, then copy its keys into a slice and sort that, so the order no longer depends on the map. Sort by count, largest first, and when two counts tie, by the word itself, so every run gives the same list. `slices.SortFunc` sorts with a comparison you write:
 
 ```go
-codes := []string{"YST", "PE", "CWRX"}
-slices.SortFunc(codes, func(a, b string) int {
+modes := []string{"NOMINAL", "SAFE", "DETUMBLE"}
+slices.SortFunc(modes, func(a, b string) int {
 	return cmp.Compare(len(a), len(b))
 })
-fmt.Println(codes) // [PE YST CWRX]
+fmt.Println(modes) // [SAFE NOMINAL DETUMBLE]
 ```
 
 #### Your task
