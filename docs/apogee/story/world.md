@@ -289,6 +289,7 @@ is ismatsamadov/gosmos#18; how each season is told is `docs/storytelling.md`.
 | 6 · On Call | Logging, Metrics and Profiling | Nov 2028–Feb 2029 | The 02:46 page from Lantern Atoll, and the slow leak behind it | #15 |
 | 7 · Scale | Go at Scale | Mar–Jun 2029 | Twenty stations, eighty satellites, and passplan's rewrite | #16 |
 | Capstone | Pass Day, Live | Jul 2029 | The whole ground segment, rehearsed for a week | #17 |
+| Practice | Algorithm Practice | Aug 2029 | The new engineers' practice set, every problem solved against its checks before they start | #93 |
 
 ## Recurring situations
 
