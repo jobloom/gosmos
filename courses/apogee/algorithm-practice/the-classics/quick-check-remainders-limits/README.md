@@ -6,7 +6,7 @@ position: 3
 difficulty: 2
 topics: conditionals, switch, types
 created: 2026-12-06T10:12:04Z
-modified: 2026-12-06T10:54:01Z
+modified: 2026-12-06T10:54:18Z
 ---
 Before lunch, Nkem asks three quick questions about the first three problems. The first is about this `switch`, written in a hurry:
 

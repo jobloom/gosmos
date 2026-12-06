@@ -6,7 +6,7 @@ position: 0
 difficulty: 4
 topics: maps, runes, strings
 created: 2026-12-06T10:31:50Z
-modified: 2026-12-06T10:31:50Z
+modified: 2026-12-06T10:37:47Z
 ---
 Monday, and Paz's problem opens the team's week: a game for the long nights at Salar Quieto. "Two words are anagrams when the letters of one, shuffled, spell the other: *amor* and *Roma*!"
 

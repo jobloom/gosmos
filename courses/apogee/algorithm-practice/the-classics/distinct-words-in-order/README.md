@@ -6,7 +6,7 @@ position: 6
 difficulty: 4
 topics: maps, slices, strings
 created: 2026-12-06T10:12:04Z
-modified: 2026-12-06T10:12:04Z
+modified: 2026-12-06T10:25:03Z
 ---
 Yusra brings the next problem from her inbox, where Hollis's subject lines arrive in capitals: "TL;DR: I need each word once, in the order he first used it."
 

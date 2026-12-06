@@ -6,7 +6,7 @@ position: 4
 difficulty: 3
 topics: loops, runes, strings
 created: 2026-12-06T10:12:04Z
-modified: 2026-12-06T10:54:01Z
+modified: 2026-12-06T10:54:25Z
 ---
 A voice memo from Paz at Salar Quieto: "Hola from 3,840 meters! A palindrome reads the same both ways, like *reconocer*. Make the check work for my words too, accents and all!"
 

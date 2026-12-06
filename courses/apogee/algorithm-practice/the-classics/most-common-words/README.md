@@ -6,7 +6,7 @@ position: 8
 difficulty: 5
 topics: maps, slices, sorting, strings
 created: 2026-12-06T10:12:04Z
-modified: 2026-12-06T10:54:01Z
+modified: 2026-12-06T10:55:03Z
 ---
 Friday. Yusra's last classic comes from her inbox: "TL;DR: which words do customers use most? The top three, and the same list every time I ask."
 

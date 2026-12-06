@@ -6,7 +6,7 @@ position: 0
 difficulty: 2
 topics: conditionals, loops, switch
 created: 2026-12-06T10:12:04Z
-modified: 2026-12-06T10:12:04Z
+modified: 2026-12-06T10:12:33Z
 ---
 Monday morning at the backend desks. Nkem's practice set opens where most practice sets do, with FizzBuzz, and you solve it before any new engineer meets it.
 

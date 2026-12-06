@@ -6,7 +6,7 @@ position: 2
 difficulty: 3
 topics: errors, loops, multiple-returns, types
 created: 2026-12-06T10:12:04Z
-modified: 2026-12-06T10:54:01Z
+modified: 2026-12-06T10:54:10Z
 ---
 Tomás made sure his favorite from the battered notebook is in the set: Fibonacci numbers, 0 and 1 and then each the sum of the two before it. "They grow like gossip in the Fishbowl!"
 

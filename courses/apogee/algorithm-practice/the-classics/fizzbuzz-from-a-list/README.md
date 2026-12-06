@@ -6,7 +6,7 @@ position: 1
 difficulty: 3
 topics: functions, loops, slices, strings, structs
 created: 2026-12-06T10:12:04Z
-modified: 2026-12-06T10:12:04Z
+modified: 2026-12-06T10:25:03Z
 ---
 Nkem adds a third rule to FizzBuzz: 7 says `Bazz`. With a case for every combination, three rules need seven cases, and a fourth would need fifteen.
 
