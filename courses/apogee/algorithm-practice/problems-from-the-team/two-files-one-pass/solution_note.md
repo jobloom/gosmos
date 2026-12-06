@@ -1,0 +1,1 @@
+The map holds every size met so far with its position, so each file needs one lookup instead of a walk past all the others. Looking up before recording means a 300 MB file can pair only with an earlier 300 MB file, never with itself.

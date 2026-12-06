@@ -1,0 +1,1 @@
+The stack holds the openers still waiting, newest last, so a closer must match the newest one: that is what refuses `([)]`, which counting each kind of bracket alone would accept. A closer with nothing to match, or an opener left at the end, makes the text unbalanced.

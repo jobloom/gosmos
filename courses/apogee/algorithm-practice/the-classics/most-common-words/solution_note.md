@@ -1,0 +1,1 @@
+The map counts each lowercased word, and sorting its keys by count, then by the word, gives one order every time, whatever order the map handed them out in. Slicing to `min(k, len(words))` keeps the first `k` without running past the end.

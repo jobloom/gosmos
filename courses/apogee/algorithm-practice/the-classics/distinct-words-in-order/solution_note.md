@@ -1,0 +1,1 @@
+The map answers only "met it before?", and the slice keeps the order, so each word is appended once, at its first appearance, whatever order the map would list its keys in. Lowercasing before the lookup makes `MISSING` and `missing` one word, while punctuation, which `strings.Fields` leaves in place, keeps `chunks,` apart from `chunks`.

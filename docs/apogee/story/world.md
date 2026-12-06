@@ -100,9 +100,9 @@ Customers, all invented: **Furrowlight** (crop imaging), **Brinewatch** (ship tr
 ## People
 
 Seven recurring characters. A story beat uses one of them, rarely two. First names in lessons.
-Lessons already fix their pronouns, so keep them: Nkem, Ingrid, Paz, Yusra and Mirela are
-"she", Tomás, Joss and Hollis "he". Sunniva and Professor Marr have none in a lesson yet:
-write around one, or add it here first.
+Lessons already fix their pronouns, so keep them: Nkem, Ingrid, Paz, Yusra, Mirela and Sunniva
+are "she" (Go Foundations' quick checks on loops and pointers fixed Sunniva's), Tomás, Joss and
+Hollis "he". Professor Marr has none in a lesson yet: write around one, or add it here first.
 
 **Nkem Halloran**, staff backend engineer, your onboarding buddy and reviewer. Short, kind,
 exact. Asks one question at a time and likes smaller code.
@@ -289,6 +289,7 @@ is ismatsamadov/gosmos#18; how each season is told is `docs/storytelling.md`.
 | 6 · On Call | Logging, Metrics and Profiling | Nov 2028–Feb 2029 | The 02:46 page from Lantern Atoll, and the slow leak behind it | #15 |
 | 7 · Scale | Go at Scale | Mar–Jun 2029 | Twenty stations, eighty satellites, and passplan's rewrite | #16 |
 | Capstone | Pass Day, Live | Jul 2029 | The whole ground segment, rehearsed for a week | #17 |
+| Practice | Algorithm Practice | Aug 2029 | The new engineers' practice set, every problem solved against its checks before they start | #93 |
 
 ## Recurring situations
 

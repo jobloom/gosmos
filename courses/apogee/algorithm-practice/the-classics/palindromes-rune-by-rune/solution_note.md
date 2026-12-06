@@ -1,0 +1,1 @@
+The `[]rune` conversion gives one element per rune, so `é` and `т` are compared whole instead of byte by byte. The two indexes meet in the middle, and an empty or one-rune word never enters the loop, so it counts as a palindrome.

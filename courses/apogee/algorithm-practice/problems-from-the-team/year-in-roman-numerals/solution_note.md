@@ -1,0 +1,1 @@
+Taking the largest value that fits, as often as it fits, writes each year the standard way, and with `CM`, `CD`, `XC`, `XL`, `IX` and `IV` in the table, 900 and 4 need no special case. The range check comes first because the table has no zero and no symbol above `M`, so 3999 is the largest year it writes without four `M`s in a row.

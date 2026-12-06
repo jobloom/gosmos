@@ -1,0 +1,1 @@
+Swapping the two ends and moving inward reverses the slice in place, with `len(words)/2` swaps. `strings.Fields` has already dropped the extra spaces, tabs and newlines, so `Join` puts exactly one space between the words.
